@@ -1,17 +1,149 @@
-# React + Vite
+🎨 TinyLink – Frontend (React + Vite + Tailwind)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The TinyLink Frontend is the user interface for the TinyLink URL shortening service.
+It provides a clean, modern dashboard where users can:
 
-Currently, two official plugins are available:
+Create short URLs
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+View all generated links
 
-## React Compiler
+Delete links
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Check detailed stats (clicks, last clicked)
 
-## Expanding the ESLint configuration
+Redirect to original URLs
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# TinyLink_Frontend
+Verify backend health
+
+Built using React + Vite for speed and TailwindCSS for styling.
+
+🚀 Features
+
+🧩 Dashboard UI
+
+🔗 Create Short URLs (auto or custom code)
+
+📋 Copy short URL button
+
+📈 Full Link Stats Page
+
+🗑 Delete link feature
+
+🔄 Live data loading
+
+🕒 Error & loading states
+
+📱 Responsive design
+
+⚡ Super-fast rendering using Vite
+
+🛠 Tech Stack
+
+React (Vite)
+
+React Router
+
+TailwindCSS
+
+Axios
+
+ShadCN UI Components
+
+Lucide Icons
+
+📦 Installation
+1️⃣ Clone the repo
+git clone https://github.com/your-username/tinylink-frontend.git
+cd tinylink-frontend
+
+2️⃣ Install dependencies
+npm install
+
+🔐 Environment Variables
+
+Create a .env file in the root:
+
+VITE_API_URL=http://localhost:5000
+
+
+For production:
+
+VITE_API_URL=https://your-backend-url.com
+
+▶ Run the App
+Development:
+npm run dev
+
+
+App runs on:
+
+http://localhost:5173
+
+📁 Project Structure
+src/
+│── components/
+│── pages/
+│     ├── Dashboard.jsx
+│     ├── Stats.jsx
+│     ├── HealthCheck.jsx
+│── App.jsx
+│── main.jsx
+│── api/
+│     └── axios.js
+│── styles/
+│── assets/
+
+📡 API Integration
+Backend Base URL
+
+All API calls use:
+
+import axios from "../api/axios";
+
+axios.get("/links");
+axios.post("/links");
+axios.delete(`/links/${code}`);
+
+
+The Axios instance automatically uses VITE_API_URL.
+
+🧪 Pages Overview
+🏠 Dashboard
+
+Create new short URLs
+
+See list of all links
+
+Copy short URL
+
+Navigate to stats page
+
+Delete link
+
+📊 Stats Page
+
+Shows:
+
+Code
+
+Original URL
+
+Short URL
+
+Clicks
+
+Last Clicked time
+
+Back button
+
+If code does not exist → shows:
+
+Code Not Found
+Go Back
+
+❤️ Health Check Page
+
+Tests /healthz endpoint.
+Displays:
+
+Backend: Running / Down
